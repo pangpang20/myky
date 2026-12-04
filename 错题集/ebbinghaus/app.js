@@ -572,6 +572,7 @@ async function resumeQuiz(){
   document.getElementById('mainView').style.display='none';
   document.getElementById('quizView').style.display='';
   document.getElementById('quizView').classList.add('main-with-side');
+  fitQuizView();
   renderQ();renderSide();
   return true;
 }
@@ -596,6 +597,7 @@ async function startQuiz(force){
   document.getElementById('mainView').style.display='none';
   document.getElementById('quizView').style.display='';
   document.getElementById('quizView').classList.add('main-with-side');
+  fitQuizView();
   renderQ();
   renderSide();
   saveProgress();
@@ -618,6 +620,7 @@ function renderQ(){
     '<div class="analysis" id="ana"></div>';
   renderNavBar();
   renderSide();
+  scrollQuestionToTop();
   if(window.renderMathInElement)renderMathInElement(card,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});
   const r0=results[qi];
   if(r0)paintAnswer(q,r0.realSelected?displayKeyForReal(q,r0.realSelected):r0.selected,r0.correct);
@@ -736,7 +739,43 @@ function renderSide(){
     const cls=r?(r.correct?'correct':'wrong'):'';
     return '<div class="side-cell'+(i===qi?' active':'')+' '+cls+'" onclick="jumpTo('+i+')">'+(i+1)+'</div>';
   }).join('');
+  scrollSideToCurrent();
 }
+// 把当前题号单元格滚动到右侧面板顶部（只滚动面板自身的滚动区，不影响左侧题目）
+function scrollSideToCurrent(){
+  const box=document.getElementById('sideScroll');
+  const el=document.getElementById('sideList');
+  if(!box||!el)return;
+  const cell=el.querySelector('.side-cell.active');
+  if(!cell)return;
+  const boxRect=box.getBoundingClientRect();
+  const cellRect=cell.getBoundingClientRect();
+  // 用可视矩形差值计算目标位置，避免依赖 offsetParent
+  let target=box.scrollTop+(cellRect.top-boxRect.top);
+  const maxTop=Math.max(0,box.scrollHeight-box.clientHeight);
+  target=Math.max(0,Math.min(target,maxTop));
+  if(Math.abs(box.scrollTop-target)>1){
+    if(typeof box.scrollTo==='function')box.scrollTo({top:target,behavior:'auto'});
+    else box.scrollTop=target;
+  }
+}
+// 切换题目时左侧题目区滚回顶部，保证新题从最上方开始显示
+function scrollQuestionToTop(){
+  const wrap=document.querySelector('#quizView .wrap');
+  if(wrap&&wrap.scrollTop>0)wrap.scrollTop=0;
+}
+// 按顶栏实际高度自适应复习视图高度（顶栏高度会随内容换行变化）
+function fitQuizView(){
+  const qv=document.getElementById('quizView');
+  const top=document.querySelector('.topbar');
+  if(!qv||!top)return;
+  const h=Math.max(240,window.innerHeight-top.getBoundingClientRect().height);
+  qv.style.height=h+'px';
+  // 题号网格底部补足一个可视高度，保证任意题号（含最后一题）都能滚动到面板顶部
+  const box=document.getElementById('sideScroll');
+  if(box)box.style.paddingBottom=box.clientHeight+'px';
+}
+window.addEventListener('resize',fitQuizView);
 function jumpTo(i){qi=i;renderQ();scheduleProgressSave()}
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){const n=document.getElementById('noteModal');if(n&&n.classList.contains('open')){closeNote();return}const m=document.getElementById('drillModal');if(m&&m.classList.contains('open')){closeDrill();return}}
