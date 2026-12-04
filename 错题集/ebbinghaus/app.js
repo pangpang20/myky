@@ -1,5 +1,6 @@
 'use strict';
 let DB=null,QS=[],KB={},page=1,pageSize=10,queue=[],qi=0,roundId='',forceMode=false,results=[];
+const AUTO_NEXT_DELAY_MS=700;
 let trendMode='day';
 let trendStart='',trendEnd='',useCustom=false;
 let calStart='',calEnd='',calYear=0,calMonth=0;
@@ -709,6 +710,13 @@ function judgeAnswer(k,post){
   renderSide();renderNavBar();
   scheduleProgressSave();
   if(window.renderMathInElement)renderMathInElement(document.getElementById('quizCard'),{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false});
+  // 答对：短暂停留展示反馈后自动进入下一题；答错：停留在当前题供复盘
+  if(ok&&qi<queue.length-1){
+    const answeredQi=qi;
+    window.setTimeout(function(){
+      if(qi===answeredQi&&results[answeredQi]&&results[answeredQi].correct)nextQ();
+    },AUTO_NEXT_DELAY_MS);
+  }
 }
 function choose(k){judgeAnswer(k,true)}
 
