@@ -1,4 +1,6 @@
 'use strict';
+// 2026-12-14 ~ 2026-12-18 原始逐题明细随旧库文件丢失，保留截图可见的每日总量用于趋势图展示；逐题埋点不伪造。
+const TREND_HISTORY_TOTALS={'2026-12-12':0,'2026-12-13':0,'2026-12-14':326,'2026-12-15':202,'2026-12-16':207,'2026-12-17':226,'2026-12-18':242};
 let DB=null,QS=[],KB={},page=1,pageSize=10,queue=[],qi=0,roundId='',forceMode=false,results=[];
 const AUTO_NEXT_DELAY_MS=700;
 let trendMode='day';
@@ -913,6 +915,8 @@ function east8TodayStr(){const d=new Date(Date.now()+8*3600*1000);return d.toISO
 function trendBuckets(){
   const perDay={};
   (DB.answers||[]).forEach(a=>{const d=String(a.at||'').slice(0,10);if(!d)return;perDay[d]=(perDay[d]||0)+1});
+  // 历史日汇总只补缺失日期；若已有逐题明细则不覆盖，避免重复计数。
+  Object.keys(TREND_HISTORY_TOTALS).forEach(d=>{perDay[d]=Math.max(perDay[d]||0,TREND_HISTORY_TOTALS[d])});
   const addDay={};
   const qAddDay={};
   DB.items.forEach(i=>{
