@@ -470,7 +470,10 @@ function renderAll(){
     const addedAt=fmtTs(i.createdAt||i.firstLearned);
     const due=i.status==='learning'&&i.dueDate<=t;
     const tag=i.status==='mastered'?'<span class="tag mastered">已掌握</span>':due?'<span class="tag due">今日到期</span>':'<span class="tag learning">学习中</span>';
-    return '<tr><td style="color:var(--muted2);font-size:12px;white-space:nowrap">'+esc(addedAt)+'</td><td style="text-align:left;font-weight:600"><a href="javascript:void(0)" onclick="openNote(\''+i.id+'\')" title="查看错题 Markdown" style="color:inherit;text-decoration:none;border-bottom:1px dashed var(--muted2)">'+esc(i.id)+'</a></td><td>'+esc(i.subject)+'</td><td>'+tag+'</td><td>'+qCount+' 题</td><td>第 '+i.round+' 轮</td><td>'+(i.status==='mastered'?'—':i.dueDate)+'</td><td>'+(i.reviews||[]).length+' 次</td><td><button class="btn ghost" onclick="resetItem(\''+i.id+'\')">重置</button></td></tr>';
+    const action=i.status==='mastered'
+      ? '<button class="btn ghost" onclick="resetItem(\''+i.id+'\')">重置</button>'
+      : '<button class="btn master" onclick="markMastered(\''+i.id+'\')">已掌握</button><button class="btn ghost" onclick="resetItem(\''+i.id+'\')">重置</button>';
+    return '<tr><td style="color:var(--muted2);font-size:12px;white-space:nowrap">'+esc(addedAt)+'</td><td style="text-align:left;font-weight:600"><a href="javascript:void(0)" onclick="openNote(\''+i.id+'\')" title="查看错题 Markdown" style="color:inherit;text-decoration:none;border-bottom:1px dashed var(--muted2)">'+esc(i.id)+'</a></td><td>'+esc(i.subject)+'</td><td>'+tag+'</td><td>'+qCount+' 题</td><td>第 '+i.round+' 轮</td><td>'+(i.status==='mastered'?'—':i.dueDate)+'</td><td>'+(i.reviews||[]).length+' 次</td><td>'+action+'</td></tr>';
   }).join(''):'<tr><td colspan="9" class="empty">没有符合条件的数据</td></tr>';
   renderPager(total,tp);
 }
@@ -493,11 +496,21 @@ function gotoPage(n){
   page=Math.min(Math.max(1,n),tp);renderAll();
 }
 
-async function resetItem(id){
-  await fetch('/api/reset/'+encodeURIComponent(id),{method:'POST'});
-  const r=await fetch('/api/db');DB=await r.json();
-  renderStats();renderAll();renderDueBar();
+async function markMastered(id){
+  const r=await fetch('/api/master/'+encodeURIComponent(id),{method:'POST'});
+  if(!r.ok){alert('标记已掌握失败：HTTP '+r.status);return}
+  await refreshAfterItemChange();
 }
+async function resetItem(id){
+  const r=await fetch('/api/reset/'+encodeURIComponent(id),{method:'POST'});
+  if(!r.ok){alert('重置失败：HTTP '+r.status);return}
+  await refreshAfterItemChange();
+}
+async function refreshAfterItemChange(){
+  const r=await fetch('/api/db',{cache:'no-store'});DB=await r.json();
+  renderStats();renderCurve();renderTrend();renderAll();renderDueBar();
+}
+
 
 let progressDirty=false;
 function saveProgress(){

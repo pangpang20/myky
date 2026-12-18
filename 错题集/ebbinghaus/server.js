@@ -1,9 +1,10 @@
 const h = require('http'), f = require('fs'), p = require('path');
 const Database = require('../scripts/node_modules/better-sqlite3');
-const ROOT = 'C:/data/code/ky/错题集';
+const ROOT = process.env.KY_ROOT || 'C:/data/code/ky/错题集';
 const ROOT_RES = p.resolve(ROOT);
 const WEB_DIR = p.join(ROOT, 'ebbinghaus');
-const DB_FILE = p.join(ROOT, 'data', 'ky.db');
+const DB_FILE = process.env.KY_DB_FILE || p.join(ROOT, 'data', 'ky.db');
+const PORT = Number(process.env.KY_PORT || 4318);
 const sqlite = new Database(DB_FILE);
 sqlite.pragma('journal_mode = WAL');
 sqlite.exec(`
@@ -305,6 +306,24 @@ const server = h.createServer((req, res) => {
     return;
   }
 
+
+  // ---- API: 手动标记某知识点为已掌握 ----
+  if (req.url.startsWith('/api/master/') && req.method === 'POST') {
+    const id = decodeURIComponent(req.url.split('/api/master/')[1]);
+    const db = loadDB();
+    const it = db.items.find(x => x.id === id);
+    if (it) {
+      it.status = 'mastered';
+      it.round = db.schedule.length + 1;
+      it.dueDate = null;
+      saveDB(db);
+      console.log('[master] id=' + id + ' marked as mastered, round=' + it.round);
+    }
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({ ok: true, found: !!it }));
+    return;
+  }
+
   // ---- API: 重置某知识点 ----
   if (req.url.startsWith('/api/reset/') && req.method === 'POST') {
     const id = decodeURIComponent(req.url.split('/api/reset/')[1]);
@@ -335,4 +354,4 @@ const server = h.createServer((req, res) => {
   });
 });
 
-server.listen(4318, '0.0.0.0', () => console.log('ebbinghaus server on 0.0.0.0:4318, db at', DB_FILE));
+server.listen(PORT, '0.0.0.0', () => console.log('ebbinghaus server on 0.0.0.0:' + PORT + ', db at', DB_FILE));
