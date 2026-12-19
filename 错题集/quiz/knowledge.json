@@ -780,5 +780,22 @@
       "O(n)·首部删除": "为保持相对次序，后续元素整体前移，不是只改一个指针。",
       "O(n)·中间插入": "在第 i 个元素后插入，后续元素整体后移，最坏 O(n)。"
     }
+  },
+  "数据结构-顺序表删除所有x双指针算法": {
+    "knowledge": "顺序表原地删除所有值为 x 的元素，使用 read/write 双指针：read 扫描旧表每个元素，write 指向下一个保留元素的写入位置。当 data[read] != x 时，执行 data[write]=data[read] 并递增 write；循环结束后 length=write。处理 read 前，[0,write) 是前缀 [0,read) 删除 x 后的结果；write<=read 保证原地写入不会覆盖尚未读取的元素。时间 O(n)，空间 O(1)，并保持剩余元素相对次序。",
+    "mnemonic": "读扫旧表写放新表；删 x 保留 !=x；先写后移尾改长",
+    "keyPoints": [
+      "read 扫描原顺序表所有元素，write 只记录保留元素的写入下标",
+      "删除 x 时保留条件是 data[read] != x，不是 == x",
+      "写入语句 data[write]=data[read] 后，再 ++write",
+      "循环结束后 L.length=write，write 等于保留元素个数",
+      "write<=read 保证不会覆盖未读元素，时间 O(n)、空间 O(1)"
+    ],
+    "rootCauses": {
+      "双指针·职责分工": "未作答，首次按新格式登记。read 负责读取旧元素，write 负责写保留元素，职责不能混。",
+      "代码片段·判断条件": "删除 x 应保留 data[read] != x；写成 == x 会变成只保留 x。",
+      "代码片段·写入位置": "写入下标是 write，随后才 ++write；先 ++write 会导致下标 0 空置。",
+      "边界·长度更新": "循环结束必须 L.length=write，否则逻辑长度仍是旧值。"
+    }
   }
 }

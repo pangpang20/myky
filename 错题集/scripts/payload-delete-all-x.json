@@ -1,0 +1,192 @@
+{
+  "itemId": "数据结构-顺序表删除所有x双指针算法",
+  "subject": "数据结构",
+  "file": "数据结构/顺序表删除所有x双指针算法错题.md",
+  "knowledge": "顺序表原地删除所有值为 x 的元素，使用 read/write 双指针：read 扫描旧表每个元素，write 指向下一个保留元素的写入位置。当 data[read] != x 时，执行 data[write]=data[read] 并递增 write；循环结束后 length=write。处理 read 前，[0,write) 是前缀 [0,read) 删除 x 后的结果；write<=read 保证原地写入不会覆盖尚未读取的元素。时间 O(n)，空间 O(1)，并保持剩余元素相对次序。",
+  "mnemonic": "读扫旧表写放新表；删 x 保留 !=x；先写后移尾改长",
+  "keyPoints": [
+    "read 扫描原顺序表所有元素，write 只记录保留元素的写入下标",
+    "删除 x 时保留条件是 data[read] != x，不是 == x",
+    "写入语句 data[write]=data[read] 后，再 ++write",
+    "循环结束后 L.length=write，write 等于保留元素个数",
+    "write<=read 保证不会覆盖未读元素，时间 O(n)、空间 O(1)"
+  ],
+  "rootCauses": {
+    "双指针·职责分工": "未作答，首次按新格式登记。read 负责读取旧元素，write 负责写保留元素，职责不能混。",
+    "代码片段·判断条件": "删除 x 应保留 data[read] != x；写成 == x 会变成只保留 x。",
+    "代码片段·写入位置": "写入下标是 write，随后才 ++write；先 ++write 会导致下标 0 空置。",
+    "边界·长度更新": "循环结束必须 L.length=write，否则逻辑长度仍是旧值。"
+  },
+  "ebbinghausQuestions": [
+    {
+      "topic": "双指针·判断条件",
+      "question": "【代码片段填空】在删除顺序表中所有 x 的算法中，空1应填（ ）。\n```c\nfor (int read=0; read<L->length; ++read) {\n    if (L->data[read] ____ x) {\n        L->data[write] = L->data[read];\n        ++write;\n    }\n}\n```",
+      "options": {
+        "A": "==",
+        "B": "!=",
+        "C": "<",
+        "D": ">"
+      },
+      "answer": "B",
+      "analysis": "删除 x，所以保留不等于 x 的元素。"
+    },
+    {
+      "topic": "双指针·写入位置",
+      "question": "【代码片段填空】write 初始为 0，且赋值语句后执行 ++write。要正确保留第一个不等于 x 的元素，该赋值语句应写为（ ）。\n```c\nif (L->data[read] != x) {\n    ____;\n}\n```",
+      "options": {
+        "A": "L->data[read] = L->data[read]; ++write",
+        "B": "L->data[write] = L->data[read]; ++write",
+        "C": "L->data[write + 1] = L->data[read]; ++write",
+        "D": "L->data[read] = L->data[write]; ++write"
+      },
+      "answer": "B",
+      "analysis": "write 指向下一个保留位置，先写 data[write]，再 ++write；若写 write+1 会跳过下标 0。"
+    },
+    {
+      "topic": "边界·长度更新",
+      "question": "【代码片段填空】循环结束后应执行的语句是（ ）。\n```c\nfor (int read=0; read<L->length; ++read) { ... }\n____;  // 更新顺序表逻辑长度\n```",
+      "options": {
+        "A": "L->length=read",
+        "B": "L->length=write",
+        "C": "L->length=write-1",
+        "D": "不需要更新"
+      },
+      "answer": "B",
+      "analysis": "write 是保留元素个数，也是新逻辑长度。"
+    },
+    {
+      "topic": "执行结果",
+      "question": "对顺序表 [1,2,3,2,4] 执行 deleteAllX(&L,2) 后，逻辑表内容是（ ）。",
+      "options": {
+        "A": "[1,2,3,2,4]",
+        "B": "[1,3,4]",
+        "C": "[2,2]",
+        "D": "[1,3,4,4,4]"
+      },
+      "answer": "B",
+      "analysis": "逻辑长度变为 3，逻辑表为 [1,3,4]；物理后两位是残留值。"
+    },
+    {
+      "topic": "复杂度",
+      "question": "该 read/write 原地删除算法的时间复杂度和空间复杂度分别是（ ）。",
+      "options": {
+        "A": "O(n), O(1)",
+        "B": "O(n), O(n)",
+        "C": "O(n²), O(1)",
+        "D": "O(n log n), O(1)"
+      },
+      "answer": "A",
+      "analysis": "一遍扫描，只使用 read/write 两个辅助变量。"
+    }
+  ],
+  "quizQuestions": [
+    {
+      "id": "ds-delx-1",
+      "topic": "双指针·判断条件",
+      "type": "single",
+      "question": "【代码片段填空】在删除顺序表中所有 x 的算法中，空1应填（ ）。\n```c\nfor (int read=0; read<L->length; ++read) {\n    if (L->data[read] ____ x) {\n        L->data[write] = L->data[read];\n        ++write;\n    }\n}\n```",
+      "options": {
+        "A": "==",
+        "B": "!=",
+        "C": "<",
+        "D": ">"
+      },
+      "answer": "B",
+      "analysis": "删除 x，保留不等于 x 的元素。"
+    },
+    {
+      "id": "ds-delx-2",
+      "topic": "双指针·写入位置",
+      "question": "【代码片段填空】write 初始为 0，且赋值语句后执行 ++write。要正确保留第一个不等于 x 的元素，该赋值语句应写为（ ）。\n```c\nif (L->data[read] != x) {\n    ____;\n}\n```",
+      "options": {
+        "A": "L->data[read] = L->data[read]; ++write",
+        "B": "L->data[write] = L->data[read]; ++write",
+        "C": "L->data[write + 1] = L->data[read]; ++write",
+        "D": "L->data[read] = L->data[write]; ++write"
+      },
+      "answer": "B",
+      "analysis": "write 指向下一个保留位置，先写 data[write]，再 ++write；若写 write+1 会跳过下标 0。",
+      "type": "single"
+    },
+    {
+      "id": "ds-delx-3",
+      "topic": "边界·长度更新",
+      "type": "single",
+      "question": "【代码片段填空】循环结束后应执行的语句是（ ）。\n```c\nfor (int read=0; read<L->length; ++read) { ... }\n____;\n```",
+      "options": {
+        "A": "L->length=read",
+        "B": "L->length=write",
+        "C": "L->length=write-1",
+        "D": "不需要更新"
+      },
+      "answer": "B",
+      "analysis": "write 是保留元素个数。"
+    },
+    {
+      "id": "ds-delx-4",
+      "topic": "执行结果",
+      "type": "single",
+      "question": "顺序表 [3,1,3,2,3] 中 x=3，执行 deleteAllX 后逻辑表是（ ）。",
+      "options": {
+        "A": "[3,3,3]",
+        "B": "[1,2]",
+        "C": "[1,2,3]",
+        "D": "[3,1,2,3]"
+      },
+      "answer": "B",
+      "analysis": "只保留非 3 元素，且相对次序不变。"
+    },
+    {
+      "id": "ds-delx-5",
+      "topic": "复杂度",
+      "type": "single",
+      "question": "【代码片段题】完整算法如下，其时间复杂度和空间复杂度分别是（ ）。\n```c\nvoid f(SqList *L, ElemType x) {\n    int write = 0;\n    for (int read = 0; read < L->length; ++read) {\n        if (L->data[read] != x) {\n            L->data[write] = L->data[read];\n            ++write;\n        }\n    }\n    L->length = write;\n}\n```",
+      "options": {
+        "A": "O(n), O(1)",
+        "B": "O(n²), O(1)",
+        "C": "O(n), O(n)",
+        "D": "O(log n), O(1)"
+      },
+      "answer": "A",
+      "analysis": "一遍扫描，原地压缩；只使用 read、write 两个辅助变量。"
+    }
+  ],
+  "examQuestions": [
+    {
+      "topic": "统考风格·完整函数",
+      "question": "【统考风格·完整函数】完整函数如下，关于函数功能和复杂度，正确的是（ ）。\n```c\nvoid f(SqList *L, ElemType x) {\n    int write = 0;\n    for (int read = 0; read < L->length; ++read) {\n        if (L->data[read] != x) {\n            L->data[write++] = L->data[read];\n        }\n    }\n    L->length = write;\n}\n```",
+      "options": {
+        "A": "删除所有 x，时间 O(n)，空间 O(1)，保持相对次序",
+        "B": "只保留所有 x，时间 O(n)，空间 O(1)",
+        "C": "删除所有 x，时间 O(n²)，空间 O(n)",
+        "D": "不能保持剩余元素相对次序"
+      },
+      "answer": "A",
+      "analysis": "标准 read/write 原地压缩，保持相对次序。"
+    },
+    {
+      "topic": "统考风格·不变量",
+      "question": "处理下标 read 之前，区间 [0,write) 的含义是（ ）。",
+      "options": {
+        "A": "尚未扫描的原始数据",
+        "B": "前缀 [0,read) 删除 x 后的结果",
+        "C": "所有等于 x 的元素",
+        "D": "已经排序的保留元素"
+      },
+      "answer": "B",
+      "analysis": "这是双指针压缩算法正确性的核心不变量。"
+    },
+    {
+      "topic": "统考风格·安全覆盖",
+      "question": "原地压缩时，写指针 write 始终满足（ ），因此不会覆盖尚未读取的元素。",
+      "options": {
+        "A": "write > read",
+        "B": "write <= read",
+        "C": "write = read + 1",
+        "D": "write = n"
+      },
+      "answer": "B",
+      "analysis": "只在保留元素时 write 才增加，因此不会超过 read。"
+    }
+  ]
+}

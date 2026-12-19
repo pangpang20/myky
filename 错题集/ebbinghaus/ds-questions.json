@@ -2272,6 +2272,134 @@
       },
       "answer": "C",
       "analysis": "下标访问 O(1)，首部删除需整体前移 O(n)。"
+    },
+    {
+      "id": "r1-79e993d0-ad1d-4db9-b7c6-adadc5ea74a7",
+      "itemId": "数据结构-顺序表删除所有x双指针算法",
+      "round": 1,
+      "subject": "数据结构",
+      "topic": "双指针·判断条件",
+      "question": "【代码片段填空】在删除顺序表中所有 x 的算法中，空1应填（ ）。\n```c\nfor (int read=0; read<L->length; ++read) {\n    if (L->data[read] ____ x) {\n        L->data[write] = L->data[read];\n        ++write;\n    }\n}\n```",
+      "options": {
+        "A": "==",
+        "B": "!=",
+        "C": "<",
+        "D": ">"
+      },
+      "answer": "B",
+      "analysis": "删除 x，所以保留不等于 x 的元素。"
+    },
+    {
+      "id": "r1-d4bb49c7-c98d-446b-896b-978a88fe632c",
+      "itemId": "数据结构-顺序表删除所有x双指针算法",
+      "round": 1,
+      "subject": "数据结构",
+      "topic": "双指针·写入位置",
+      "question": "【代码片段填空】write 初始为 0，且赋值语句后执行 ++write。要正确保留第一个不等于 x 的元素，该赋值语句应写为（ ）。\n```c\nif (L->data[read] != x) {\n    ____;\n}\n```",
+      "options": {
+        "A": "L->data[read] = L->data[read]; ++write",
+        "B": "L->data[write] = L->data[read]; ++write",
+        "C": "L->data[write + 1] = L->data[read]; ++write",
+        "D": "L->data[read] = L->data[write]; ++write"
+      },
+      "answer": "B",
+      "analysis": "write 指向下一个保留位置，先写 data[write]，再 ++write；若写 write+1 会跳过下标 0。"
+    },
+    {
+      "id": "r1-e76eb39a-e19e-4084-9725-376b8c42d830",
+      "itemId": "数据结构-顺序表删除所有x双指针算法",
+      "round": 1,
+      "subject": "数据结构",
+      "topic": "边界·长度更新",
+      "question": "【代码片段填空】循环结束后应执行的语句是（ ）。\n```c\nfor (int read=0; read<L->length; ++read) { ... }\n____;  // 更新顺序表逻辑长度\n```",
+      "options": {
+        "A": "L->length=read",
+        "B": "L->length=write",
+        "C": "L->length=write-1",
+        "D": "不需要更新"
+      },
+      "answer": "B",
+      "analysis": "write 是保留元素个数，也是新逻辑长度。"
+    },
+    {
+      "id": "r1-525f4e31-5111-4b12-949a-fe278a1e616e",
+      "itemId": "数据结构-顺序表删除所有x双指针算法",
+      "round": 1,
+      "subject": "数据结构",
+      "topic": "执行结果",
+      "question": "对顺序表 [1,2,3,2,4] 执行 deleteAllX(&L,2) 后，逻辑表内容是（ ）。",
+      "options": {
+        "A": "[1,2,3,2,4]",
+        "B": "[1,3,4]",
+        "C": "[2,2]",
+        "D": "[1,3,4,4,4]"
+      },
+      "answer": "B",
+      "analysis": "逻辑长度变为 3，逻辑表为 [1,3,4]；物理后两位是残留值。"
+    },
+    {
+      "id": "r1-6fba4a8e-d1f1-4b88-a004-49bae6dd6609",
+      "itemId": "数据结构-顺序表删除所有x双指针算法",
+      "round": 1,
+      "subject": "数据结构",
+      "topic": "复杂度",
+      "question": "该 read/write 原地删除算法的时间复杂度和空间复杂度分别是（ ）。",
+      "options": {
+        "A": "O(n), O(1)",
+        "B": "O(n), O(n)",
+        "C": "O(n²), O(1)",
+        "D": "O(n log n), O(1)"
+      },
+      "answer": "A",
+      "analysis": "一遍扫描，只使用 read/write 两个辅助变量。"
+    },
+    {
+      "id": "r1-43e9cdcb-a952-4d64-b78e-e2d377e7fe1e",
+      "itemId": "数据结构-顺序表删除所有x双指针算法",
+      "round": 1,
+      "subject": "数据结构",
+      "topic": "统考风格·完整函数",
+      "question": "【统考风格·完整函数】完整函数如下，关于函数功能和复杂度，正确的是（ ）。\n```c\nvoid f(SqList *L, ElemType x) {\n    int write = 0;\n    for (int read = 0; read < L->length; ++read) {\n        if (L->data[read] != x) {\n            L->data[write++] = L->data[read];\n        }\n    }\n    L->length = write;\n}\n```",
+      "options": {
+        "A": "删除所有 x，时间 O(n)，空间 O(1)，保持相对次序",
+        "B": "只保留所有 x，时间 O(n)，空间 O(1)",
+        "C": "删除所有 x，时间 O(n²)，空间 O(n)",
+        "D": "不能保持剩余元素相对次序"
+      },
+      "answer": "A",
+      "analysis": "标准 read/write 原地压缩，保持相对次序。"
+    },
+    {
+      "id": "r1-16b59304-9a89-4f37-82ad-ed7e3d138962",
+      "itemId": "数据结构-顺序表删除所有x双指针算法",
+      "round": 1,
+      "subject": "数据结构",
+      "topic": "统考风格·不变量",
+      "question": "处理下标 read 之前，区间 [0,write) 的含义是（ ）。",
+      "options": {
+        "A": "尚未扫描的原始数据",
+        "B": "前缀 [0,read) 删除 x 后的结果",
+        "C": "所有等于 x 的元素",
+        "D": "已经排序的保留元素"
+      },
+      "answer": "B",
+      "analysis": "这是双指针压缩算法正确性的核心不变量。"
+    },
+    {
+      "id": "r1-696f0222-a9fe-4f95-b080-638278b0c7c8",
+      "itemId": "数据结构-顺序表删除所有x双指针算法",
+      "round": 1,
+      "subject": "数据结构",
+      "topic": "统考风格·安全覆盖",
+      "question": "原地压缩时，写指针 write 始终满足（ ），因此不会覆盖尚未读取的元素。",
+      "options": {
+        "A": "write > read",
+        "B": "write <= read",
+        "C": "write = read + 1",
+        "D": "write = n"
+      },
+      "answer": "B",
+      "analysis": "只在保留元素时 write 才增加，因此不会超过 read。"
     }
   ]
 }
