@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="新错题练习">
+  <defs>
+    <linearGradient id="bg" x1="7" y1="4" x2="57" y2="60" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2563eb"/>
+      <stop offset="1" stop-color="#7c3aed"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="18" cy="12" r="34" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pageRight" x1="32" y1="20" x2="52" y2="47" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#eff6ff"/>
+      <stop offset="1" stop-color="#dbeafe"/>
+    </linearGradient>
+    <filter id="shadow" x="6" y="12" width="52" height="44" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#0f172a" flood-opacity=".28"/>
+    </filter>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#bg)"/>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#glow)"/>
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="14.25" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1.5"/>
+  <g filter="url(#shadow)">
+    <path d="M12 19.2c6.7-3.1 13.5-2.8 20 1.1v28.1c-6.7-3.9-13.5-4.2-20-1.1V19.2Z" fill="#f8fafc"/>
+    <path d="M52 19.2c-6.7-3.1-13.5-2.8-20 1.1v28.1c6.7-3.9 13.5-4.2 20-1.1V19.2Z" fill="url(#pageRight)"/>
+    <path d="M32 20.3v28.1" stroke="#bfdbfe" stroke-width="2" stroke-linecap="round"/>
+    <g fill="none" stroke="#93c5fd" stroke-width="2.2" stroke-linecap="round">
+      <path d="M17.5 27c3.8-1.2 7.5-.9 10.8 1.2"/>
+      <path d="M17.5 33c3.8-1.2 7.5-.9 10.8 1.2"/>
+      <path d="M35.7 28.2c3.3-2.1 7-2.4 10.8-1.2"/>
+      <path d="M35.7 34.2c3.3-2.1 7-2.4 10.8-1.2"/>
+    </g>
+  </g>
+  <circle cx="47" cy="45" r="12" fill="#16a34a" stroke="#ecfdf5" stroke-width="2.5"/>
+  <path d="m41.3 45 4.1 4.1 7.5-8.2" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
