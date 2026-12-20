@@ -3239,6 +3239,482 @@
       },
       "answer": "A",
       "analysis": "$f=x^2<g=x^2+1$ 恒成立，但 $f'=g'=2x$"
+    },
+    {
+      "id": "r1-a56f7956-544f-4fdb-8d2f-e8f00b971d8d",
+      "itemId": "高等数学-绝对值函数奇偶性与性质判断",
+      "round": 1,
+      "subject": "高等数学",
+      "topic": "含指数的奇偶性",
+      "type": "single",
+      "question": "设 $f(x)=|x\\cos x|e^{\\sin x}$，则 $f(x)$ 是（ ）。",
+      "options": {
+        "A": "奇函数",
+        "B": "偶函数",
+        "C": "非奇非偶函数",
+        "D": "有界函数"
+      },
+      "answer": "C",
+      "analysis": "$|x\\cos x|$ 偶，$e^{\\sin x}$ 非奇非偶（$e^{\\sin(-x)}=e^{-\\sin x}\\neq e^{\\sin x}$），故乘积非奇非偶；取 $x_k=\\frac{\\pi}{2}+2k\\pi$ 得 $f(x_k)=x_k\\to+\\infty$，故无界，D 错。"
+    },
+    {
+      "id": "r1-e4156c6d-c64c-4b38-afa0-d4547c70bc1b",
+      "itemId": "高等数学-绝对值函数奇偶性与性质判断",
+      "round": 1,
+      "subject": "高等数学",
+      "topic": "绝对值乘奇函数",
+      "type": "single",
+      "question": "设 $f(x)=|x|\\sin x$，则 $f(x)$ 是（ ）。",
+      "options": {
+        "A": "奇函数",
+        "B": "偶函数",
+        "C": "非奇非偶函数",
+        "D": "有界函数"
+      },
+      "answer": "A",
+      "analysis": "$f(-x)=|-x|\\sin(-x)=-|x|\\sin x=-f(x)$，为奇函数；取 $x=\\frac{\\pi}{2}$ 得 $f=\\frac{\\pi}{2}>0$，故无界，D 错。"
+    },
+    {
+      "id": "r1-33703a50-b461-43e5-9e49-d1058f774a9a",
+      "itemId": "高等数学-绝对值函数奇偶性与性质判断",
+      "round": 1,
+      "subject": "高等数学",
+      "topic": "分式型奇偶性",
+      "type": "single",
+      "question": "设 $f(x)=\\frac{\\sin x}{x}\\ (x\\neq 0)$，则 $f(x)$ 是（ ）。",
+      "options": {
+        "A": "奇函数",
+        "B": "偶函数",
+        "C": "非奇非偶函数",
+        "D": "不存在"
+      },
+      "answer": "B",
+      "analysis": "定义域 $\\mathbb{R}\\setminus\\{0\\}$ 关于原点对称；$f(-x)=\\frac{\\sin(-x)}{-x}=\\frac{\\sin x}{x}=f(x)$，为偶函数。"
+    },
+    {
+      "id": "r1-427ae79c-202f-4b07-91ea-8d27ef004323",
+      "itemId": "高等数学-绝对值函数奇偶性与性质判断",
+      "round": 1,
+      "subject": "高等数学",
+      "topic": "性质联动排除",
+      "type": "single",
+      "question": "设 $f(x)=|x\\sin x|e^{\\cos x}$，下列结论正确的是（ ）。",
+      "options": {
+        "A": "$f$ 是周期函数",
+        "B": "$f$ 是单调函数",
+        "C": "$f$ 是偶函数",
+        "D": "$f$ 是有界函数"
+      },
+      "answer": "C",
+      "analysis": "$f(-x)=f(x)$ 故为偶函数；$f(x_k)=x_k\\to+\\infty$ 说明无界，从而排除 A、D；振荡排除 B。"
+    },
+    {
+      "id": "r1-2b8b98ad-7c4e-4f16-84c7-f79b9ec3351b",
+      "itemId": "高等数学-导数积分换元",
+      "round": 1,
+      "subject": "高等数学",
+      "topic": "导数积分换元",
+      "type": "single",
+      "question": "设 $f(x)$ 可导，则 $\\displaystyle\\int_{0}^{\\pi/2} f'(\\cos x)\\sin x\\,\\mathrm{d}x=$（ ）",
+      "options": {
+        "A": "$f(1)-f(0)$",
+        "B": "$f(0)-f(1)$",
+        "C": "$f'(1)-f'(0)$",
+        "D": "$0$"
+      },
+      "answer": "A",
+      "analysis": "令 u=cos x，du=-sin x dx，x:0→π/2 时 u:1→0，积分=-∫_1^0 f'(u)du=f(1)-f(0)。"
+    },
+    {
+      "id": "r1-095e79c5-dc39-431c-96a5-d9337331e626",
+      "itemId": "高等数学-导数积分换元",
+      "round": 1,
+      "subject": "高等数学",
+      "topic": "导数积分换元",
+      "type": "single",
+      "question": "已知可导函数 $f(x)$ 满足 $f(0)=1$，$f(2)=5$，则 $\\displaystyle\\int_{0}^{1} f'(2x)\\,\\mathrm{d}x=$（ ）",
+      "options": {
+        "A": "$4$",
+        "B": "$2$",
+        "C": "$6$",
+        "D": "$\\dfrac{1}{2}$"
+      },
+      "answer": "B",
+      "analysis": "[f(2)-f(0)]/2=(5-1)/2=2。"
+    },
+    {
+      "id": "r1-bffe639c-f98d-4f94-aeaa-6549f5b5cb0c",
+      "itemId": "高等数学-导数积分换元",
+      "round": 1,
+      "subject": "高等数学",
+      "topic": "导数积分换元",
+      "type": "single",
+      "question": "$\\displaystyle\\int_{-1}^{1} f'(3x)\\,\\mathrm{d}x=$（ ）",
+      "options": {
+        "A": "$\\dfrac{f(3)-f(-3)}{3}$",
+        "B": "$3[f(3)-f(-3)]$",
+        "C": "$\\dfrac{f(1)-f(-1)}{3}$",
+        "D": "$f(3)-f(-3)$"
+      },
+      "answer": "A",
+      "analysis": "u=3x，上下限变 -3 到 3，结果 [f(3)-f(-3)]/3。"
+    },
+    {
+      "id": "r1-ce0268b1-3a76-4c87-9fbd-58c061c4bffa",
+      "itemId": "高等数学-导数积分换元",
+      "round": 1,
+      "subject": "高等数学",
+      "topic": "导数积分换元",
+      "type": "single",
+      "question": "$\\displaystyle\\int_0^1 f'(3x)\\,\\mathrm{d}x=$（ ）",
+      "options": {
+        "A": "$f(3)-f(0)$",
+        "B": "$\\dfrac{f(3)-f(0)}{3}$",
+        "C": "$3[f(3)-f(0)]$",
+        "D": "$\\dfrac{f(1)-f(0)}{3}$"
+      },
+      "answer": "B",
+      "analysis": "$u=3x$，$\\mathrm{d}x=\\frac{\\mathrm{d}u}{3}$，结果为 $\\dfrac{f(3)-f(0)}{3}$。"
+    },
+    {
+      "id": "r1-d764014e-faa7-4298-af25-7635a398ece4",
+      "itemId": "高等数学-导数积分换元",
+      "round": 1,
+      "subject": "高等数学",
+      "topic": "导数积分换元",
+      "type": "single",
+      "question": "设 $f(x)=e^{x}$，则 $\\displaystyle\\int_0^1 f'(2x)\\,\\mathrm{d}x=$（ ）",
+      "options": {
+        "A": "$e^{2}-1$",
+        "B": "$\\dfrac{e^{2}-1}{2}$",
+        "C": "$e-1$",
+        "D": "$\\dfrac{e-1}{2}$"
+      },
+      "answer": "B",
+      "analysis": "$f'(u)=e^{u}$，$f'(2x)=e^{2x}$，$\\int_0^1 e^{2x}\\mathrm{d}x=\\dfrac{e^2-1}{2}$。"
+    },
+    {
+      "id": "r1-32cd6624-7872-492d-86e5-9f4841ab3b2c",
+      "itemId": "高等数学-导数积分换元",
+      "round": 1,
+      "subject": "高等数学",
+      "topic": "导数积分换元",
+      "type": "single",
+      "question": "设 $f'(x)=\\cos x$，则 $\\displaystyle\\int_0^{\\pi} f'\\left(\\frac{x}{2}\\right)\\mathrm{d}x=$（ ）",
+      "options": {
+        "A": "$1$",
+        "B": "$2$",
+        "C": "$0$",
+        "D": "$4$"
+      },
+      "answer": "B",
+      "analysis": "$\\int_0^{\\pi}\\cos\\frac{x}{2}\\,\\mathrm{d}x=2\\sin\\frac{x}{2}\\Big|_0^{\\pi}=2$。"
+    },
+    {
+      "id": "r1-b982f186-7eb4-43bf-b6f3-2cc6ec398865",
+      "itemId": "高等数学-导数积分换元",
+      "round": 1,
+      "subject": "高等数学",
+      "topic": "导数积分换元",
+      "type": "single",
+      "question": "设 $f(x)=\\ln x$，则 $\\displaystyle\\int_1^2 f'\\left(\\frac{x}{2}\\right)\\mathrm{d}x=$（ ）",
+      "options": {
+        "A": "$2\\ln 2$",
+        "B": "$\\ln 2$",
+        "C": "$-\\ln 2$",
+        "D": "$\\dfrac{\\ln 2}{2}$"
+      },
+      "answer": "A",
+      "analysis": "$f'(x)=\\frac1x$，$f'\\left(\\frac{x}{2}\\right)=\\frac{2}{x}$，$\\int_1^2\\frac{2}{x}\\mathrm{d}x=2\\ln2$。"
+    },
+    {
+      "id": "r1-f73c39e7-6256-489a-b52b-ec6a280dd55d",
+      "itemId": "高等数学-导数积分换元",
+      "round": 1,
+      "subject": "高等数学",
+      "topic": "导数积分换元",
+      "type": "single",
+      "question": "设 $k\\neq0$ 为常数，则 $\\displaystyle\\int_a^b f'(kx)\\,\\mathrm{d}x=$（ ）",
+      "options": {
+        "A": "$f(kb)-f(ka)$",
+        "B": "$k[f(kb)-f(ka)]$",
+        "C": "$\\dfrac{f(kb)-f(ka)}{k}$",
+        "D": "$\\dfrac{f(b)-f(a)}{k}$"
+      },
+      "answer": "C",
+      "analysis": "$u=kx$，$\\mathrm{d}x=\\frac{\\mathrm{d}u}{k}$，上下限变 $ka,kb$，结果 $\\dfrac{f(kb)-f(ka)}{k}$。"
+    },
+    {
+      "id": "r1-c49fdae7-02dd-42f3-9407-cc02b8604a15",
+      "itemId": "高等数学-重要极限1的无穷次方型",
+      "round": 1,
+      "subject": "高等数学",
+      "topic": "重要极限 1^∞ 型",
+      "type": "single",
+      "question": "$\\lim_{n\\to\\infty}\\left(\\dfrac{n+3}{n+1}\\right)^n=$（ ）",
+      "options": {
+        "A": "$e^{2}$",
+        "B": "$e^{-2}$",
+        "C": "$e^{3}$",
+        "D": "$e^{-3}$"
+      },
+      "answer": "A",
+      "analysis": "底数减一 $=\\dfrac{2}{n+1}$，乘 $n\\to2$，故极限 $e^2$。"
+    },
+    {
+      "id": "r1-5e3c2159-85f1-47f1-ac7b-f7f901aa48e7",
+      "itemId": "高等数学-重要极限1的无穷次方型",
+      "round": 1,
+      "subject": "高等数学",
+      "topic": "重要极限 1^∞ 型",
+      "type": "single",
+      "question": "$\\lim_{n\\to\\infty}\\left(\\dfrac{n-1}{n+2}\\right)^n=$（ ）",
+      "options": {
+        "A": "$e^{3}$",
+        "B": "$e^{-3}$",
+        "C": "$e^{-1}$",
+        "D": "$e$"
+      },
+      "answer": "B",
+      "analysis": "底数减一 $=\\dfrac{-3}{n+2}$，乘 $n\\to-3$，故极限 $e^{-3}$。"
+    },
+    {
+      "id": "r1-192d7eb7-743c-49e4-9568-cc0fdad990c7",
+      "itemId": "高等数学-重要极限1的无穷次方型",
+      "round": 1,
+      "subject": "高等数学",
+      "topic": "重要极限 1^∞ 型",
+      "type": "single",
+      "question": "$\\lim_{n\\to\\infty}\\left(1+\\dfrac{5}{n}\\right)^n=$（ ）",
+      "options": {
+        "A": "$e^{5}$",
+        "B": "$e^{-5}$",
+        "C": "$1$",
+        "D": "$e$"
+      },
+      "answer": "A",
+      "analysis": "第二个重要极限直接形式，指数 $5$。"
+    },
+    {
+      "id": "r1-100c7423-d075-49a7-89ab-981f36826999",
+      "itemId": "高等数学-重要极限1的无穷次方型",
+      "round": 1,
+      "subject": "高等数学",
+      "topic": "重要极限 1^∞ 型",
+      "type": "single",
+      "question": "$\\lim_{n\\to\\infty}\\left(\\dfrac{n+2}{n-3}\\right)^n=$（ ）",
+      "options": {
+        "A": "$e^{5}$",
+        "B": "$e^{-5}$",
+        "C": "$e$",
+        "D": "$e^{-1}$"
+      },
+      "answer": "A",
+      "analysis": "底数减一 $=\\dfrac{5}{n-3}$，乘 $n\\to5$，故极限 $e^5$。"
+    },
+    {
+      "id": "r1-0682c76f-9ac9-496d-afc2-6d8b9bb34ede",
+      "itemId": "高等数学-重要极限1的无穷次方型",
+      "round": 1,
+      "subject": "高等数学",
+      "topic": "重要极限 1^∞ 型",
+      "type": "single",
+      "question": "$\\lim_{n\\to\\infty}\\left(\\dfrac{n}{n+4}\\right)^n=$（ ）",
+      "options": {
+        "A": "$e^{4}$",
+        "B": "$e^{-4}$",
+        "C": "$1$",
+        "D": "$e$"
+      },
+      "answer": "B",
+      "analysis": "底数减一 $=\\dfrac{-4}{n+4}$，乘 $n\\to-4$，故极限 $e^{-4}$。"
+    },
+    {
+      "id": "r1-09fb494d-cff3-44d7-9e27-ba32cc76699a",
+      "itemId": "高等数学-复合函数二阶导数",
+      "round": 1,
+      "subject": "高等数学",
+      "topic": "复合函数二阶导数",
+      "type": "single",
+      "question": "设 $y=(1+3x)^5$，则 $y''=$（ ）",
+      "options": {
+        "A": "$60(1+3x)^3$",
+        "B": "$180(1+3x)^3$",
+        "C": "$15(1+3x)^4$",
+        "D": "$45(1+3x)^3$"
+      },
+      "answer": "B",
+      "analysis": "$y'=15(1+3x)^4$；$y''=15\\cdot4\\cdot3(1+3x)^3=180(1+3x)^3$。"
+    },
+    {
+      "id": "r1-c0d2f2ac-7894-4473-8992-61e38ee41f0d",
+      "itemId": "英语-2000年完形填空词义与逻辑",
+      "round": 1,
+      "subject": "英语",
+      "topic": "完形·逻辑衔接",
+      "type": "single",
+      "question": "Farmers must store grain ______ consuming it immediately.",
+      "options": {
+        "A": "other than",
+        "B": "as well as",
+        "C": "instead of",
+        "D": "more than"
+      },
+      "answer": "C",
+      "analysis": "储存与立即消费二选一，instead of「而不是」表取舍。"
+    },
+    {
+      "id": "r1-1552c61b-fc96-4985-9515-d83a70ff4e57",
+      "itemId": "英语-2000年完形填空词义与逻辑",
+      "round": 1,
+      "subject": "英语",
+      "topic": "完形·条件逻辑",
+      "type": "single",
+      "question": "He can continue to support his family ______ he produces a surplus.",
+      "options": {
+        "A": "only if",
+        "B": "much as",
+        "C": "long before",
+        "D": "ever since"
+      },
+      "answer": "A",
+      "analysis": "only if「只有…才」，必要条件；ever since「自从」。"
+    },
+    {
+      "id": "r1-772c478a-97c0-40ea-bdec-0a3512df4987",
+      "itemId": "英语-2000年完形填空词义与逻辑",
+      "round": 1,
+      "subject": "英语",
+      "topic": "完形·固定搭配",
+      "type": "single",
+      "question": "Grain is stored as an insurance ______ the unpredictable effects of bad weather.",
+      "options": {
+        "A": "for",
+        "B": "against",
+        "C": "of",
+        "D": "towards"
+      },
+      "answer": "B",
+      "analysis": "insurance against…「防范…的保障」为固定搭配。"
+    },
+    {
+      "id": "r1-ec851ecd-5fd3-40e4-acfe-11a3bb34a3bc",
+      "itemId": "英语-2000年完形填空词义与逻辑",
+      "round": 1,
+      "subject": "英语",
+      "topic": "完形·近义动词",
+      "type": "single",
+      "question": "He sold the surplus in order to ______ old agricultural implements and obtain chemical fertilizers.",
+      "options": {
+        "A": "replace",
+        "B": "purchase",
+        "C": "supplement",
+        "D": "dispose"
+      },
+      "answer": "A",
+      "analysis": "replace「更换旧农具」；dispose 需接 of；supplement 表补充。"
+    },
+    {
+      "id": "r1-6bbbdf81-137a-481e-adc5-236a5c9a716f",
+      "itemId": "英语-2000年完形填空词义与逻辑",
+      "round": 1,
+      "subject": "英语",
+      "topic": "完形·固定搭配",
+      "type": "single",
+      "question": "Naturally he will try to borrow money at a low ______ of interest.",
+      "options": {
+        "A": "proportion",
+        "B": "percentage",
+        "C": "rate",
+        "D": "ratio"
+      },
+      "answer": "C",
+      "analysis": "rate of interest「利率」固定表达。"
+    },
+    {
+      "id": "r1-49755b5a-8774-440b-9477-48a8f9750d1d",
+      "itemId": "高等数学-点到坐标轴距离",
+      "round": 1,
+      "subject": "高等数学",
+      "topic": "点到坐标轴距离",
+      "type": "single",
+      "question": "点 M(4,−3,5) 到 x 轴的距离是（　）。",
+      "options": {
+        "A": "√34",
+        "B": "√41",
+        "C": "5",
+        "D": "√50"
+      },
+      "answer": "A",
+      "analysis": "到 x 轴投影 (4,0,0)，距离 √((−3)²+5²)=√34。"
+    },
+    {
+      "id": "r1-866f4e58-1f62-4520-a3ed-97170e859f2d",
+      "itemId": "高等数学-点到坐标轴距离",
+      "round": 1,
+      "subject": "高等数学",
+      "topic": "点到坐标轴距离",
+      "type": "single",
+      "question": "点 M(4,−3,5) 到 y 轴的距离是（　）。",
+      "options": {
+        "A": "√34",
+        "B": "√41",
+        "C": "5",
+        "D": "√50"
+      },
+      "answer": "B",
+      "analysis": "到 y 轴投影 (0,−3,0)，距离 √(4²+5²)=√41。"
+    },
+    {
+      "id": "r1-bf4054da-7e3d-4806-a83e-5de24ce0abca",
+      "itemId": "高等数学-点到坐标轴距离",
+      "round": 1,
+      "subject": "高等数学",
+      "topic": "点到坐标轴距离",
+      "type": "single",
+      "question": "点 M(4,−3,5) 到 z 轴的距离是（　）。",
+      "options": {
+        "A": "√34",
+        "B": "√41",
+        "C": "5",
+        "D": "√50"
+      },
+      "answer": "C",
+      "analysis": "到 z 轴投影 (0,0,5)，距离 √(4²+3²)=√25=5。"
+    },
+    {
+      "id": "r1-18bdf7b0-ab9d-42a3-a004-53d3e2d4fc50",
+      "itemId": "高等数学-点到坐标轴距离",
+      "round": 1,
+      "subject": "高等数学",
+      "topic": "点到坐标轴距离·变式",
+      "type": "single",
+      "question": "点 P(2,1,−2) 到 y 轴的距离是（　）。",
+      "options": {
+        "A": "√5",
+        "B": "2√2",
+        "C": "3",
+        "D": "√8"
+      },
+      "answer": "B",
+      "analysis": "到 y 轴用 x²+z²=4+4=8，即 2√2。"
+    },
+    {
+      "id": "r1-af4ef935-b044-43c8-b407-05f47f39239e",
+      "itemId": "高等数学-点到坐标轴距离",
+      "round": 1,
+      "subject": "高等数学",
+      "topic": "点到坐标轴与坐标面",
+      "type": "single",
+      "question": "点 M(a,b,c) 到 xOy 坐标面的距离是（　）。",
+      "options": {
+        "A": "|a|",
+        "B": "|b|",
+        "C": "|c|",
+        "D": "√(a²+b²)"
+      },
+      "answer": "C",
+      "analysis": "到坐标面距离取对应坐标绝对值；xOy 面对应 z=|c|。"
     }
   ]
 }

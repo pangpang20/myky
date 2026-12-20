@@ -1290,12 +1290,13 @@
       "question": "若去掉递增条件仅保留无重复，求三序列公共元素最高效的通用做法是？",
       "options": {
         "A": "三指针扫描，O(n)、O(1)",
-        "B": "把 A、B 放入哈希集合，再遍历 C 判断，O(n)、O(n)",
+        "B": "哈希集合判断，O(n)、O(n)",
         "C": "三重循环，O(n^3)、O(1)",
-        "D": "先对三个序列排序，O(n log n)"
+        "D": "先对三序列排序，O(n log n)"
       },
       "answer": "B",
-      "analysis": "无序时淘汰最小值不再成立，需用集合做成员判断；时间 O(n)、空间 O(n)。"
+      "analysis": "无序时淘汰最小值不成立，需哈希集合做成员判断。",
+      "type": "single"
     },
     {
       "id": "r1-0d4ae62e-cacc-4a36-947f-8227e4c32394",
@@ -2400,6 +2401,533 @@
       },
       "answer": "B",
       "analysis": "只在保留元素时 write 才增加，因此不会超过 read。"
+    },
+    {
+      "id": "r1-90e34125-a090-44bf-b25f-d7906d5c0c4c",
+      "itemId": "数据结构-求主元素",
+      "round": 1,
+      "subject": "数据结构",
+      "topic": "摩尔投票·候选更新分支",
+      "type": "single",
+      "question": "【代码逻辑选择】在下列两遍扫描求主元素的第一遍中，当 count 为 0 时应执行哪组语句？\n```c\nfor (i = 0; i < n; ++i) {\n  if (count == 0) { ____; }\n  if (A[i] == c) count++; else count--;\n}\n```",
+      "options": {
+        "A": "c = A[i]; count = 1;",
+        "B": "c = A[i]; count = 0;",
+        "C": "continue;",
+        "D": "c = A[0]; count = 1;"
+      },
+      "answer": "A",
+      "analysis": "遇到尚未抵消的新候选时，先把 c 换为当前元素并把相对计数置 1；随后本轮与 c 相等，count 自增为 1。"
+    },
+    {
+      "id": "r1-bc60d43c-3e12-461e-b22a-4420471730b0",
+      "itemId": "数据结构-求主元素",
+      "round": 1,
+      "subject": "数据结构",
+      "topic": "摩尔投票·第二遍验证循环",
+      "type": "single",
+      "question": "【代码逻辑选择】下述验证候选 c 的循环中，横线处应为（ ）。\n```c\nnum = 0;\nfor (i = 0; i < n; ++i) {\n  if (A[i] == c) ____;\n}\n```",
+      "options": {
+        "A": "num++",
+        "B": "num = i",
+        "C": "count++",
+        "D": "break"
+      },
+      "answer": "A",
+      "analysis": "第二遍必须统计 c 的真实出现次数，相等时 num 自增。"
+    },
+    {
+      "id": "r1-e7a17995-2946-4c5f-838a-88d353bc4732",
+      "itemId": "数据结构-求主元素",
+      "round": 1,
+      "subject": "数据结构",
+      "topic": "摩尔投票·严格过半判定",
+      "type": "single",
+      "question": "【代码逻辑选择】执行完两遍扫描后，下列返回语句组合正确的是（ ）。\n```c\nif (num > n / 2) return c;\n ____\n```",
+      "options": {
+        "A": "return -1;",
+        "B": "return 0;",
+        "C": "return c;",
+        "D": "return num;"
+      },
+      "answer": "A",
+      "analysis": "主元素定义要求出现次数严格大于 n/2；验证失败时按题意返回 -1。"
+    },
+    {
+      "id": "r1-fde2c121-22f7-4116-8134-43e36250f554",
+      "itemId": "数据结构-求主元素",
+      "round": 1,
+      "subject": "数据结构",
+      "topic": "摩尔投票·单遍优化条件",
+      "type": "single",
+      "question": "【真题风格·代码逻辑】若题目保证主元素一定存在，下列哪段代码可直接返回第一遍得到的候选？\n```c\n// 第一遍扫描结束后：c 为候选，count 为相对计数\n ____\n```",
+      "options": {
+        "A": "return c;",
+        "B": "if (num > n/2) return c; else return -1;",
+        "C": "return -1;",
+        "D": "return count;"
+      },
+      "answer": "A",
+      "analysis": "若题设保证主元素存在，则第一遍候选必为主元素，可省去第二遍验证，直接返回 c。"
+    },
+    {
+      "id": "r1-89a2145c-c112-472e-bace-6d6a3772877a",
+      "itemId": "数据结构-顺序表删除所有x双指针算法",
+      "round": 1,
+      "subject": "数据结构",
+      "topic": "边界·长度更新",
+      "type": "single",
+      "question": "【代码片段填空】循环结束后应执行的语句是（ ）。\n```c\nfor (int read=0; read<L->length; ++read) { ... }\n____;\n```",
+      "options": {
+        "A": "L->length=read",
+        "B": "L->length=write",
+        "C": "L->length=write-1",
+        "D": "不需要更新"
+      },
+      "answer": "B",
+      "analysis": "write 是保留元素个数。"
+    },
+    {
+      "id": "r1-94b9f2b8-387f-447d-8de0-25688c15cbdf",
+      "itemId": "数据结构-顺序表删除所有x双指针算法",
+      "round": 1,
+      "subject": "数据结构",
+      "topic": "执行结果",
+      "type": "single",
+      "question": "顺序表 [3,1,3,2,3] 中 x=3，执行 deleteAllX 后逻辑表是（ ）。",
+      "options": {
+        "A": "[3,3,3]",
+        "B": "[1,2]",
+        "C": "[1,2,3]",
+        "D": "[3,1,2,3]"
+      },
+      "answer": "B",
+      "analysis": "只保留非 3 元素，且相对次序不变。"
+    },
+    {
+      "id": "r1-e64e3390-e509-4907-9fcf-c91cd01ee2f7",
+      "itemId": "数据结构-顺序表删除所有x双指针算法",
+      "round": 1,
+      "subject": "数据结构",
+      "topic": "复杂度",
+      "type": "single",
+      "question": "【代码片段题】完整算法如下，其时间复杂度和空间复杂度分别是（ ）。\n```c\nvoid f(SqList *L, ElemType x) {\n    int write = 0;\n    for (int read = 0; read < L->length; ++read) {\n        if (L->data[read] != x) {\n            L->data[write] = L->data[read];\n            ++write;\n        }\n    }\n    L->length = write;\n}\n```",
+      "options": {
+        "A": "O(n), O(1)",
+        "B": "O(n²), O(1)",
+        "C": "O(n), O(n)",
+        "D": "O(log n), O(1)"
+      },
+      "answer": "A",
+      "analysis": "一遍扫描，原地压缩；只使用 read、write 两个辅助变量。"
+    },
+    {
+      "id": "r1-c3b6af53-1d17-4971-854e-da9631cb8f40",
+      "itemId": "数据结构-线性表数组表示O1操作辨析",
+      "round": 1,
+      "subject": "数据结构",
+      "topic": "O1·表尾追加",
+      "type": "single",
+      "question": "数组容量足够时，在表尾追加新元素的时间复杂度是（ ）。",
+      "options": {
+        "A": "O(1)",
+        "B": "O(log n)",
+        "C": "O(n)",
+        "D": "O(n²)"
+      },
+      "answer": "A",
+      "analysis": "容量足够无需扩容和搬移，写入表尾即可。"
+    },
+    {
+      "id": "r1-4a307e15-19a6-43fa-bc5d-18c984ec0a00",
+      "itemId": "数据结构-线性表数组表示O1操作辨析",
+      "round": 1,
+      "subject": "数据结构",
+      "topic": "O(n)·首部删除",
+      "type": "single",
+      "question": "删除数组表示线性表的第 1 个元素并保持次序，最坏时间复杂度是（ ）。",
+      "options": {
+        "A": "O(1)",
+        "B": "O(log n)",
+        "C": "O(n)",
+        "D": "O(n²)"
+      },
+      "answer": "C",
+      "analysis": "后面 n-1 个元素整体前移。"
+    },
+    {
+      "id": "r1-0a45be12-5750-44f2-b387-e9419017f24b",
+      "itemId": "数据结构-线性表数组表示O1操作辨析",
+      "round": 1,
+      "subject": "数据结构",
+      "topic": "代码片段·中间插入",
+      "type": "single",
+      "question": "代码片段：for (int j=n; j>i; --j) a[j]=a[j-1]; a[i]=x; n++; 当 i=1 时循环执行次数为（ ）。",
+      "options": {
+        "A": "1 次",
+        "B": "O(log n) 次",
+        "C": "n-1 次",
+        "D": "n² 次"
+      },
+      "answer": "C",
+      "analysis": "j 从 n 递减到 2，共 n-1 次；仍是 O(n) 的上界。"
+    },
+    {
+      "id": "r1-ee85e81c-8d0d-4b24-9ceb-6f4a41f29181",
+      "itemId": "数据结构-线性表数组表示O1操作辨析",
+      "round": 1,
+      "subject": "数据结构",
+      "topic": "综合判定",
+      "type": "single",
+      "question": "数组容量足够时，下列各组均为 O(1) 的是（ ）。",
+      "options": {
+        "A": "按位访问、求前驱、表尾追加",
+        "B": "首部删除、按位访问、表尾追加",
+        "C": "按值查找、中间插入、表尾追加",
+        "D": "求前驱、按值查找、首部删除"
+      },
+      "answer": "A",
+      "analysis": "按位访问/求前驱/容量足够时表尾追加均为 O(1)。"
+    },
+    {
+      "id": "r1-44fdd7bb-68da-4c65-9240-a1bdef9e148d",
+      "itemId": "数据结构-三个递增序列公共元素",
+      "round": 1,
+      "subject": "数据结构",
+      "topic": "三个递增序列公共元素",
+      "type": "single",
+      "question": "若三个序列允许重复元素，三指针算法中直接三值相等即输出会导致？",
+      "options": {
+        "A": "死循环",
+        "B": "同一公共值被重复输出",
+        "C": "漏掉公共元素",
+        "D": "数组越界"
+      },
+      "answer": "B",
+      "analysis": "需要记录上次输出值或先去重。"
+    },
+    {
+      "id": "r1-3e473611-dc31-4794-b30f-f071b74fa82c",
+      "itemId": "数据结构-有序顺序表去重算法",
+      "round": 1,
+      "subject": "数据结构",
+      "topic": "有序去重·保留条件",
+      "type": "single",
+      "question": "去重算法中元素 data[i] 被保留的条件是（ ）。",
+      "options": {
+        "A": "data[i] != data[k-1]",
+        "B": "data[i] != data[i+1]",
+        "C": "data[i] == data[k-1]",
+        "D": "data[i] > data[k-1]"
+      },
+      "answer": "A",
+      "analysis": "与保留区最后一个值比较，保证 data[0..k-1] 严格递增。"
+    },
+    {
+      "id": "r1-2524754f-cd25-41e6-a2e7-3f3a817245f1",
+      "itemId": "数据结构-有序顺序表去重算法",
+      "round": 1,
+      "subject": "数据结构",
+      "topic": "有序去重·k 与 i",
+      "type": "single",
+      "question": "去重过程中，写指针 k 与读指针 i 的关系始终满足（ ）。",
+      "options": {
+        "A": "k = i",
+        "B": "k ≤ i",
+        "C": "k ≥ i",
+        "D": "无固定关系"
+      },
+      "answer": "B",
+      "analysis": "k 只在新值时 +1，覆盖写入不会破坏未处理数据。"
+    },
+    {
+      "id": "r1-cbca54fc-8e87-40d3-abb0-c2ba257438f0",
+      "itemId": "数据结构-有序顺序表去重算法",
+      "round": 1,
+      "subject": "数据结构",
+      "topic": "有序去重·变式",
+      "type": "single",
+      "question": "删除顺序表中所有值为 x 的元素（要求 O(n)、O(1)），保留条件是（ ）。",
+      "options": {
+        "A": "data[i] != data[k-1]",
+        "B": "data[i] != x",
+        "C": "data[i] == x",
+        "D": "data[i] > x"
+      },
+      "answer": "B",
+      "analysis": "按值过滤模板：k 记保留个数，条件不等于 x 时保留。"
+    },
+    {
+      "id": "r1-6626f3fd-ffe7-4bdc-ae5c-872bfc3c8e58",
+      "itemId": "数据结构-随机存取存储方式",
+      "round": 1,
+      "subject": "数据结构",
+      "topic": "随机存取·双链表插入",
+      "type": "single",
+      "question": "在双链表中，已知 p 指向某结点，在 p 之后插入 s 结点的正确操作顺序是（ ）。",
+      "options": {
+        "A": "p->next=s; s->prior=p; s->next=p->next; p->next=s",
+        "B": "s->prior=p; s->next=p->next; p->next->prior=s; p->next=s",
+        "C": "s->next=p->next; p->next=s; s->prior=p; p->next->prior=s",
+        "D": "任意顺序均可"
+      },
+      "answer": "B",
+      "analysis": "先接 s 的两根指针，再断开 p 与后继，避免丢失 p->next。"
+    },
+    {
+      "id": "r1-6bc585d6-a9c8-4756-92e7-5ca78c4945c6",
+      "itemId": "数据结构-随机存取存储方式",
+      "round": 1,
+      "subject": "数据结构",
+      "topic": "随机存取·地址计算",
+      "type": "single",
+      "question": "顺序表中第 i 个元素的地址（LOC 为首元素地址，每个元素占 L 字节）是（ ）。",
+      "options": {
+        "A": "LOC + i×L",
+        "B": "LOC + (i-1)×L",
+        "C": "LOC + (i+1)×L",
+        "D": "无法计算"
+      },
+      "answer": "B",
+      "analysis": "下标从 1 开始时偏移 i-1 个元素。"
+    },
+    {
+      "id": "r1-3ee3ecac-6599-4f9a-8fc6-b8fdc72f977b",
+      "itemId": "数据结构-递归函数时间复杂度",
+      "round": 1,
+      "subject": "数据结构",
+      "topic": "递归·基础复现",
+      "type": "single",
+      "question": "设 n 为正整数。下列递归函数的时间复杂度是（ ）。\\n\\n```c\\nint f(int n) {\n    if (n <= 1) return 1;\n    return f(n / 2) + 1;\n}\\n```",
+      "options": {
+        "A": "O(log₂ n)",
+        "B": "O(n)",
+        "C": "O(n log₂ n)",
+        "D": "O(n²)"
+      },
+      "answer": "A",
+      "analysis": "单分支递归，每次只有一个调用，深度 log₂ n，每层 O(1)。"
+    },
+    {
+      "id": "r1-7adc2af5-66ff-416a-b38b-dbf2365d4478",
+      "itemId": "数据结构-递归函数时间复杂度",
+      "round": 1,
+      "subject": "数据结构",
+      "topic": "递归·归并型",
+      "type": "single",
+      "question": "设 n 为正整数。下列递归函数的时间复杂度是（ ）。\\n\\n```c\\nvoid f(int n) {\n    if (n <= 1) return;\n    f(n / 2);\n    f(n / 2);\n    for (i = 1; i <= n; i++) count++;\n}\\n```",
+      "options": {
+        "A": "O(log₂ n)",
+        "B": "O(n)",
+        "C": "O(n log₂ n)",
+        "D": "O(n²)"
+      },
+      "answer": "C",
+      "analysis": "T(n)=2T(n/2)+O(n)，主定理 a=2,b=2,d=1 → O(n log n)，即归并排序型。"
+    },
+    {
+      "id": "r1-c09af41d-bcb8-478e-b199-316374f80b56",
+      "itemId": "数据结构-递归函数时间复杂度",
+      "round": 1,
+      "subject": "数据结构",
+      "topic": "递归·双分支线性缩减",
+      "type": "single",
+      "question": "设 n 为正整数。下列递归函数的时间复杂度是（ ）。\\n\\n```c\\nvoid f(int n) {\n    if (n <= 1) return;\n    f(n - 1);\n    f(n - 1);\n}\\n```",
+      "options": {
+        "A": "O(n)",
+        "B": "O(n log₂ n)",
+        "C": "O(n²)",
+        "D": "O(2ⁿ)"
+      },
+      "answer": "D",
+      "analysis": "每层分裂两个分支，线性缩减，满二叉递归树，节点数 2ⁿ-1。"
+    },
+    {
+      "id": "r1-9515adf3-ca70-431a-be55-c00f6f1eeeb0",
+      "itemId": "数据结构-递归函数时间复杂度",
+      "round": 1,
+      "subject": "数据结构",
+      "topic": "递归·斐波那契",
+      "type": "single",
+      "question": "设 n 为正整数。下列递归函数的时间复杂度是（ ）。\\n\\n```c\\nint fib(int n) {\n    if (n <= 1) return n;\n    return fib(n - 1) + fib(n - 2);\n}\\n```",
+      "options": {
+        "A": "O(n)",
+        "B": "O(n log₂ n)",
+        "C": "O(n²)",
+        "D": "O(2ⁿ)"
+      },
+      "answer": "D",
+      "analysis": "每层 fib(n-1)+fib(n-2) 分裂两个分支，调用树≈2ⁿ。"
+    },
+    {
+      "id": "r1-c00ba477-8da7-4de6-93eb-c3dfba994047",
+      "itemId": "数据结构-递归函数时间复杂度",
+      "round": 1,
+      "subject": "数据结构",
+      "topic": "递归·双分支无层",
+      "type": "single",
+      "question": "设 n 为正整数。下列递归函数的时间复杂度是（ ）。\\n\\n```c\\nvoid f(int n) {\n    if (n <= 1) return;\n    f(n / 3);\n    f(n / 3);\n}\\n```",
+      "options": {
+        "A": "O(log₂ n)",
+        "B": "O(n^(log₂ 3)) ≈ O(n^1.585)",
+        "C": "O(n)",
+        "D": "O(n log₂ n)"
+      },
+      "answer": "B",
+      "analysis": "T(n)=2T(n/3)+O(1)，主定理 a=2,b=3 → n^(log₂ 3)，量级介于 log 与 n 之间。"
+    },
+    {
+      "id": "r1-23fa97c0-0df5-4795-8e82-4904a2d84c69",
+      "itemId": "数据结构-常数步长除法循环",
+      "round": 1,
+      "subject": "数据结构",
+      "topic": "常数步长·基础复现",
+      "type": "single",
+      "question": "设 n 为不小于 2 的整数，i、j 均按整数运算。下列程序段的时间复杂度是（ ）。\n\n```c\nfor (i = 1; i <= n; i++)\n    for (j = 1; j <= n; j += n / 2)\n        count++;\n```",
+      "options": {
+        "A": "O(log₂ n)",
+        "B": "O(n)",
+        "C": "O(n log₂ n)",
+        "D": "O(n²)"
+      },
+      "answer": "B",
+      "analysis": "内层步长 n/2 与 n 同阶，j 依次约 1 → 1+n/2 → 1+n，第 3 次退出，内层只执行常数次。总 ≈ n × 3 = O(n)。"
+    },
+    {
+      "id": "r1-396960f6-4600-4c0e-9584-8af6575769d7",
+      "itemId": "数据结构-常数步长除法循环",
+      "round": 1,
+      "subject": "数据结构",
+      "topic": "常数步长·步长退化为 n",
+      "type": "single",
+      "question": "下列程序段的时间复杂度是（ ）。\n\n```c\nfor (i = 1; i <= n; i++)\n    for (j = 1; j <= n; j += n)\n        count++;\n```",
+      "options": {
+        "A": "O(n)",
+        "B": "O(n log n)",
+        "C": "O(n²)",
+        "D": "O(n³)"
+      },
+      "answer": "A",
+      "analysis": "内层步长 n，每轮只执行 1 次，总 O(n)。"
+    },
+    {
+      "id": "r1-3d46807e-202b-48d0-91f6-2c004320915f",
+      "itemId": "数据结构-常数步长除法循环",
+      "round": 1,
+      "subject": "数据结构",
+      "topic": "常数步长·步长 n/4",
+      "type": "single",
+      "question": "下列程序段的时间复杂度是（ ）。\n\n```c\nfor (i = 1; i <= n; i++)\n    for (j = 1; j <= n; j += n / 4)\n        count++;\n```",
+      "options": {
+        "A": "O(n)",
+        "B": "O(n log n)",
+        "C": "O(n²)",
+        "D": "O(n³)"
+      },
+      "answer": "A",
+      "analysis": "j 每次跨 n/4，内层执行 4~5 次，仍是常数，总 O(n)。"
+    },
+    {
+      "id": "r1-3ef3e5ac-18a3-445e-80a8-d05bb6aed369",
+      "itemId": "数据结构-常数步长除法循环",
+      "round": 1,
+      "subject": "数据结构",
+      "topic": "常数步长·对照线性内层",
+      "type": "single",
+      "question": "下列程序段的时间复杂度是（ ）。\n\n```c\nfor (i = 1; i <= n; i++)\n    for (j = 1; j <= n; j++)\n        count++;\n```",
+      "options": {
+        "A": "O(n)",
+        "B": "O(n log n)",
+        "C": "O(n²)",
+        "D": "O(n³)"
+      },
+      "answer": "C",
+      "analysis": "线性步长 j++ 内层执行 n 次，总 O(n²)。"
+    },
+    {
+      "id": "r1-5c9062bc-d4ec-4340-8f70-25a186301ba8",
+      "itemId": "数据结构-常数步长除法循环",
+      "round": 1,
+      "subject": "数据结构",
+      "topic": "常数步长·概念辨析",
+      "type": "single",
+      "question": "下列关于嵌套循环复杂度的说法，正确的是（ ）。",
+      "options": {
+        "A": "两层嵌套循环的复杂度一定是 O(n²)",
+        "B": "内层步长为 n 的固定比例时，内层执行次数是 O(n)",
+        "C": "内层次数固定时，总复杂度由外层循环决定",
+        "D": "内层步长依赖外层变量时，可直接相乘"
+      },
+      "answer": "C",
+      "analysis": "内层常数次时总量 = 外层次数 × 常数；A 忽略内层次数、B 应为常数次、D 需逐层求和。"
+    },
+    {
+      "id": "r1-e3b7ad2c-3780-4627-a90d-5770735c0ed7",
+      "itemId": "数据结构-对数步长循环",
+      "round": 1,
+      "subject": "数据结构",
+      "topic": "对数步长·Stirling 恒等式",
+      "type": "single",
+      "question": "Σᵢ₌₁ⁿ log₂ i 化简后等于（ ）。",
+      "options": {
+        "A": "log₂(n!)",
+        "B": "n·log₂ n（精确）",
+        "C": "2·log₂ n",
+        "D": "n²"
+      },
+      "answer": "A",
+      "analysis": "Σ log₂ i = log₂(n!)，由 Stirling ≈ n·log₂ n − 1.44n。这是 j *= 2 型循环复杂度的数学基础。"
+    },
+    {
+      "id": "r1-8930ec30-9c41-4bce-bd3a-7bb64ca2610c",
+      "itemId": "数据结构-对数步长循环",
+      "round": 1,
+      "subject": "数据结构",
+      "topic": "对数步长·与调和级数对照",
+      "type": "single",
+      "question": "下列说法正确的是（ ）。",
+      "options": {
+        "A": "j += i 与 j *= 2 机理相同，都按比例缩放内层次数",
+        "B": "j += i 每层 ≈ n/i 次（调和），j *= 2 每层 ≈ log₂ i 次（对数），量级都是 O(n log n)",
+        "C": "j *= 2 的总次数是 O(n²)",
+        "D": "j += i 的总次数是 O(n²)"
+      },
+      "answer": "B",
+      "analysis": "两种步长机理不同但最终都是 O(n log n)：调和级数 n·H(n) 与对数求和 log₂(n!) ≈ n·log₂ n。"
+    },
+    {
+      "id": "r1-68f72872-c561-4bb0-860c-926dbdf94863",
+      "itemId": "数据结构-调和级数步长循环",
+      "round": 1,
+      "subject": "数据结构",
+      "topic": "调和级数·基础复现",
+      "type": "single",
+      "question": "设 n 为正整数。下列程序段的时间复杂度是（ ）。\n\n```c\nfor (i = 1; i <= n; i++)\n    for (j = i; j <= n; j += i)\n        count++;\n```",
+      "options": {
+        "A": "O(n)",
+        "B": "O(n log n)",
+        "C": "O(n²)",
+        "D": "O(n√n)"
+      },
+      "answer": "B",
+      "analysis": "内层次数 ⌊n/i⌋，总次数 Σn/i = n·(1+1/2+…+1/n) = n·H(n) ≈ n log n。调和级数 H(n) = O(log n)。"
+    },
+    {
+      "id": "r1-939f6812-4650-437a-96b1-ac3d6cf40da8",
+      "itemId": "数据结构-调和级数步长循环",
+      "round": 1,
+      "subject": "数据结构",
+      "topic": "调和级数性质·辨析",
+      "type": "single",
+      "question": "关于调和级数 H(n) = 1 + 1/2 + 1/3 + … + 1/n，下列说法正确的是（ ）。",
+      "options": {
+        "A": "H(n) = O(1)",
+        "B": "H(n) = O(√n)",
+        "C": "H(n) = O(log n)",
+        "D": "H(n) = O(n)"
+      },
+      "answer": "C",
+      "analysis": "H(n) ≈ ln n + 0.577，量级 O(log n)。这是「j += i」型循环复杂度的数学基础——筛法类算法都依赖这一结论。"
     }
   ]
 }
