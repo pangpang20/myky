@@ -1,7 +1,7 @@
 [
   {
     "subject": "数据结构",
-    "itemId": "数据结构-求主元素",
+    "itemId": "数据结构-求主元素代码逻辑选择题",
     "id": "ds-maj-code1",
     "type": "single",
     "topic": "摩尔投票·候选更新分支",
@@ -17,7 +17,7 @@
   },
   {
     "subject": "数据结构",
-    "itemId": "数据结构-求主元素",
+    "itemId": "数据结构-求主元素代码逻辑选择题",
     "id": "ds-maj-code2",
     "type": "single",
     "topic": "摩尔投票·第二遍验证循环",
@@ -33,7 +33,7 @@
   },
   {
     "subject": "数据结构",
-    "itemId": "数据结构-求主元素",
+    "itemId": "数据结构-求主元素代码逻辑选择题",
     "id": "ds-maj-code3",
     "type": "single",
     "topic": "摩尔投票·严格过半判定",
@@ -49,7 +49,7 @@
   },
   {
     "subject": "数据结构",
-    "itemId": "数据结构-求主元素",
+    "itemId": "数据结构-求主元素代码逻辑选择题",
     "id": "ds-maj-code4",
     "type": "single",
     "topic": "摩尔投票·单遍优化条件",
