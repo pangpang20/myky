@@ -1,6 +1,150 @@
 [
   {
     "subject": "数据结构",
+    "itemId": "数据结构-单链表中间插入指针操作",
+    "id": "ds-link-mid-main",
+    "topic": "单链表中间插入",
+    "type": "single",
+    "question": "在一个单链表中，若 q 所指结点是 p 所指结点的前驱，若在 q 和 p 之间插入结点 s，则执行（ ）。",
+    "options": {
+      "A": "s->next=p->next; p->next=s;",
+      "B": "p->next=s->next; s->next=p;",
+      "C": "q->next=s; s->next=p;",
+      "D": "p->next=s; s->next=q;"
+    },
+    "answer": "C",
+    "analysis": "q 是 p 的前驱，目标为 q -> s -> p；应令 q->next=s 且 s->next=p。"
+  },
+  {
+    "subject": "数据结构",
+    "itemId": "数据结构-单链表中间插入指针操作",
+    "id": "ds-link-mid-v1",
+    "topic": "前驱后继识别",
+    "type": "single",
+    "question": "单链表中 p 指向 q 的后继结点，现要把 s 插入到 q 与 p 之间。正确的指针操作是（ ）。",
+    "options": {
+      "A": "q->next=s; s->next=p;",
+      "B": "p->next=s; s->next=q;",
+      "C": "s->next=p; p->next=s;",
+      "D": "s->next=q; q->next=p;"
+    },
+    "answer": "A",
+    "analysis": "q 是 p 的前驱，应改 q->next 并让 s->next 指回 p。"
+  },
+  {
+    "subject": "数据结构",
+    "itemId": "数据结构-单链表中间插入指针操作",
+    "id": "ds-link-mid-v2",
+    "topic": "插入后链路还原",
+    "type": "single",
+    "question": "单链表局部为 q -> p -> t，若要在 q 和 p 之间插入 s，执行后仍保持 q -> s -> p -> t，应选（ ）。",
+    "options": {
+      "A": "p->next=s; s->next=q;",
+      "B": "s->next=p; q->next=s;",
+      "C": "q->next=s; s->next=p;",
+      "D": "s->next=p->next; p->next=s;"
+    },
+    "answer": "B",
+    "analysis": "先保存 p 到 s->next，再令 q->next=s，链路正确。"
+  },
+  {
+    "subject": "数据结构",
+    "itemId": "数据结构-单链表中间插入指针操作",
+    "id": "ds-link-mid-v3",
+    "topic": "代码片段执行结果",
+    "type": "single",
+    "question": "阅读代码片段：\n\n```c\n// 插入前 q->next == p\ns->next = p;\nq->next = s;\n```\n\n执行后局部链接关系是（ ）。",
+    "options": {
+      "A": "q -> p -> s",
+      "B": "q -> s -> p",
+      "C": "s -> q -> p",
+      "D": "p -> s -> q"
+    },
+    "answer": "B",
+    "analysis": "两句分别接好 s 的后继和 q 的后继。"
+  },
+  {
+    "subject": "数据结构",
+    "itemId": "数据结构-单链表中间插入指针操作",
+    "id": "ds-link-mid-v4",
+    "topic": "漏接后继的后果",
+    "type": "single",
+    "question": "某单链表局部为 a -> q -> p，q 为 p 的前驱。若只执行 q->next=s 后直接结束，结果是（ ）。",
+    "options": {
+      "A": "s 仍游离，链表不变",
+      "B": "p 及其后续结点从原链表中断开",
+      "C": "链表一定形成环",
+      "D": "p 成为 s 的前驱"
+    },
+    "answer": "B",
+    "analysis": "q 已指向 s，但 s 未接回 p，原 p 后继链脱链。"
+  },
+  {
+    "subject": "数据结构",
+    "itemId": "数据结构-单链表中间插入指针操作",
+    "id": "ds-link-mid-v5",
+    "topic": "代码片段功能判断",
+    "type": "single",
+    "question": "阅读代码片段：\n\n```c\n// 插入前 q->next == p\np->next = s;\ns->next = q;\n```\n\n该片段的功能是（ ）。",
+    "options": {
+      "A": "在 q 与 p 之间插入 s",
+      "B": "在 p 之后插入 s，且使 s 指回 q",
+      "C": "正确插入 s 并保持原相对次序",
+      "D": "删除 p 结点"
+    },
+    "answer": "B",
+    "analysis": "它写的是 p -> s -> q，不是 q 与 p 之间插入。"
+  },
+  {
+    "subject": "数据结构",
+    "itemId": "数据结构-单链表中间插入指针操作",
+    "id": "ds-link-mid-e1",
+    "topic": "真题风格·前驱插入",
+    "type": "single",
+    "question": "在单链表中，若指针 p 指向第 i 个结点，q 指向第 i-1 个结点，将新结点 s 插入到第 i 个结点之前，应执行（ ）。",
+    "options": {
+      "A": "p->next=s; s->next=q;",
+      "B": "q->next=s; s->next=p;",
+      "C": "s->next=p->next; p->next=s;",
+      "D": "s->next=q; q->next=p;"
+    },
+    "answer": "B",
+    "analysis": "第 i-1 个结点 q 是插入位置的前驱。"
+  },
+  {
+    "subject": "数据结构",
+    "itemId": "数据结构-单链表中间插入指针操作",
+    "id": "ds-link-mid-e2",
+    "topic": "真题风格·代码执行",
+    "type": "single",
+    "question": "执行下列代码前，q->next=p 且 s 为新结点：\n\n```c\nq->next = s;\ns->next = p;\n```\n\n执行后该片段的链接关系为（ ）。",
+    "options": {
+      "A": "q -> s -> p",
+      "B": "q -> p -> s",
+      "C": "s -> q -> p",
+      "D": "q -> s 且 p 独立"
+    },
+    "answer": "A",
+    "analysis": "前驱和后继均已正确接入。"
+  },
+  {
+    "subject": "数据结构",
+    "itemId": "数据结构-单链表中间插入指针操作",
+    "id": "ds-link-mid-e3",
+    "topic": "真题风格·遍历序列",
+    "type": "single",
+    "question": "带头结点单链表局部为 q -> p -> t，q 是 p 的前驱。阅读代码：\n\n```c\nq->next = s;\ns->next = p;\n```\n\n从 q 开始遍历的结点序列是（ ）。",
+    "options": {
+      "A": "q, p, s, t",
+      "B": "q, s, p, t",
+      "C": "q, s, t, p",
+      "D": "q, p, t, s"
+    },
+    "answer": "B",
+    "analysis": "s 被插入到 q 与 p 之间，t 仍接在 p 后。"
+  },
+  {
+    "subject": "数据结构",
     "itemId": "数据结构-双向链表插入结点指针顺序",
     "id": "ds-dbl-insert-main",
     "topic": "双向链表插入语句顺序",
