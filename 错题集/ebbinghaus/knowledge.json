@@ -828,5 +828,19 @@
     "rootCauses": {
       "线性表说法辨析": "错选 A：把顺序存储误解为只能存线性结构，并忽略普通单链表有尾指针也不能 O(1) 删尾。"
     }
+  },
+  "数据结构-双向链表插入结点指针顺序": {
+    "knowledge": "在双向链表中把 q 插入 p 之后，设 p 的原后继为 C。插入后的四条局部关系必须是：p->next=q、q->prior=p、q->next=C、C->prior=q。题目中的①q->next=p->next先保存原后继 C，②q->prior=p建立新结点前驱；④p->next->prior=q在 p->next 尚未改写时等价于 C->prior=q，必须在③p->next=q之前执行。若先执行③，④会变成 q->prior=q，造成自指。口诀：先存后继，再回前驱，最后接前驱；看准表达式首地址，p->next->prior 依赖当前 p->next，s->next->prior 依赖已保存的原后继。",
+    "mnemonic": "先存后继(q->next=p->next)，再回前驱(原后继->prior=q)，最后接前驱(p->next=q)；凡是通过 p->next 找原后继的语句，都必须写在 p->next=q 之前。",
+    "keyPoints": [
+      "双向链表插入要同时维护 p->next、q->prior、q->next、C->prior 四条关系",
+      "p->next->prior=q 必须在 p->next=q 之前，否则变成 q->prior=q",
+      "q->next=p->next 先保存原后继地址，为回接 C->prior 做准备",
+      "q->next->prior=q 与 p->next->prior=q 的寻址依赖不同，不能混为一谈",
+      "边界：p 为尾结点时跳过原后继 prior 回接，只做 p->next=q"
+    ],
+    "rootCauses": {
+      "双向链表插入语句顺序": "错选 B：把④要早于③理解为④越早越好，忽略④依赖 p->next 仍指向原后继 C；若④先于①执行，q->next 尚未保存 C，最终①q->next=p->next 在③之后会取到 q 自身，造成 q->next=q。"
+    }
   }
 }

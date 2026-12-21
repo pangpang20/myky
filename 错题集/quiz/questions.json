@@ -1,6 +1,182 @@
 [
   {
     "subject": "数据结构",
+    "itemId": "数据结构-双向链表插入结点指针顺序",
+    "id": "ds-dbl-insert-main",
+    "topic": "双向链表插入语句顺序",
+    "type": "single",
+    "question": "在双向链表中将结点 q 插入到结点 p 之后。p 原本有后继结点 C，q 尚未接入链表；每个结点含 prior、data、next 三个域。若要保持双向链表的前驱/后继关系一致，下列改指针语句的合理执行顺序是（ ）。\n① q->next = p->next;\n② q->prior = p;\n③ p->next = q;\n④ p->next->prior = q;\nA. ①②④③\nB. ④③②①\nC. ③④①②\nD. ①③④②",
+    "options": {
+      "A": "①②④③",
+      "B": "④③②①",
+      "C": "③④①②",
+      "D": "①③④②"
+    },
+    "answer": "A",
+    "analysis": "①先保存原后继 C，②建立 q 的前驱；④在 p->next 仍为 C 时设置 C->prior=q；最后③接 p->next=q。若先做③，④会变成 q->prior=q。"
+  },
+  {
+    "subject": "数据结构",
+    "itemId": "数据结构-双向链表插入结点指针顺序",
+    "id": "ds-dbl-insert-q1",
+    "topic": "原后继地址保存",
+    "type": "single",
+    "question": "在双向链表中把结点 s 插入结点 p 之后，下列哪一组操作可以完成插入并保持所有前驱指针一致？（ ）",
+    "options": {
+      "A": "s->next=p->next; s->prior=p; p->next=s; s->next->prior=s;",
+      "B": "s->prior=p; p->next=s; s->next=p->next; p->prior=s;",
+      "C": "s->next=p->next; p->next=s; s->prior=p; p->next->prior=s;",
+      "D": "p->next=s; s->next=p->next; s->prior=p; s->next->prior=s;"
+    },
+    "answer": "A",
+    "analysis": "A 先用 s->next 保存原后继 C，再通过 s->next->prior=s 回接 C->prior；B/D 会自指，C 中 p->next 已改为 s，p->next->prior=s 会覆盖 s->prior。"
+  },
+  {
+    "subject": "数据结构",
+    "itemId": "数据结构-双向链表插入结点指针顺序",
+    "id": "ds-dbl-insert-q2",
+    "topic": "q->next 的作用",
+    "type": "single",
+    "question": "双向链表插入 s 到 p 之后时，表达式 s->next=p->next 的主要作用是（ ）。",
+    "options": {
+      "A": "让 s 的前驱指向 p",
+      "B": "保留原后继 C 的地址，为后续回接 C->prior 做准备",
+      "C": "直接完成 C->prior=s",
+      "D": "让 p 完全脱离链表"
+    },
+    "answer": "B",
+    "analysis": "s->next=p->next 保存原后继地址，使后续仍可通过 s->next 找到 C。"
+  },
+  {
+    "subject": "数据结构",
+    "itemId": "数据结构-双向链表插入结点指针顺序",
+    "id": "ds-dbl-insert-q3",
+    "topic": "代码片段执行后状态",
+    "type": "single",
+    "question": "设 p->next 仍指向原后继 C，且已执行 s->next=p->next。代码片段：\n```c\np->next = s;\ns->next->prior = s;\n```\n执行后局部指针关系是（ ）。",
+    "options": {
+      "A": "C->prior 仍指向 p，前驱不一致",
+      "B": "C->prior=s，且 p->next=s",
+      "C": "s->next=s",
+      "D": "p->prior=s"
+    },
+    "answer": "B",
+    "analysis": "s->next 已保存 C，因此即使 p->next 先改为 s，仍可通过 s->next 正确回接 C->prior。"
+  },
+  {
+    "subject": "数据结构",
+    "itemId": "数据结构-双向链表插入结点指针顺序",
+    "id": "ds-dbl-insert-q4",
+    "topic": "插入后的局部关系",
+    "type": "single",
+    "question": "若双向链表中 p 后面还有后继 C，插入 s 到 p 后，正确的局部关系是（ ）。",
+    "options": {
+      "A": "p->next=s, s->prior=p, s->next=C, C->prior=s",
+      "B": "p->next=s, s->prior=C, s->next=p, C->prior=s",
+      "C": "p->next=C, s->prior=p, s->next=s, C->prior=s",
+      "D": "p->next=s, s->prior=p, s->next=C, C->prior=p"
+    },
+    "answer": "A",
+    "analysis": "插入后 p 与 C 的直接相邻关系被 s 替代，四条局部指针都要自洽。"
+  },
+  {
+    "subject": "数据结构",
+    "itemId": "数据结构-双向链表插入结点指针顺序",
+    "id": "ds-dbl-insert-q5",
+    "topic": "代码片段自指判断",
+    "type": "single",
+    "question": "执行以下代码片段：\n```c\nq->next = p->next;\nq->prior = p;\np->next = q;\np->next->prior = q;\n```\n其中 p 原后继为 C。最终 q->prior 的值是（ ）。",
+    "options": {
+      "A": "p",
+      "B": "q",
+      "C": "C",
+      "D": "NULL"
+    },
+    "answer": "B",
+    "analysis": "p->next=q 后，p->next->prior 就是 q->prior；第四条把 q->prior 改成 q，发生自指。"
+  },
+  {
+    "subject": "数据结构",
+    "itemId": "数据结构-双向链表插入结点指针顺序",
+    "id": "ds-dbl-insert-e1",
+    "topic": "真题风格·双向链表插入片段",
+    "type": "single",
+    "question": "设双向链表结点结构为 prior|data|next，若要在 p 与 p->next 之间插入 s，下列算法片段正确的是（ ）。",
+    "options": {
+      "A": "s->prior=p; s->next=p->next; s->next->prior=s; p->next=s;",
+      "B": "s->next=p->next; p->next=s; s->prior=p; p->next->prior=s;",
+      "C": "s->prior=p; p->next=s; p->next->prior=s; s->next=p->next;",
+      "D": "p->next=s; s->next=p->next; s->prior=p; s->next->prior=s;"
+    },
+    "answer": "A",
+    "analysis": "A 中 s->next 先保存原后继 C，随后 s->next->prior=s 正确回接 C->prior。"
+  },
+  {
+    "subject": "数据结构",
+    "itemId": "数据结构-双向链表插入结点指针顺序",
+    "id": "ds-dbl-insert-e2",
+    "topic": "真题风格·p->next 寻址依赖",
+    "type": "single",
+    "question": "双向链表插入中，语句 C->prior=s（C 为 p 的原后继）能否用 p->next->prior=s 实现？（ ）",
+    "options": {
+      "A": "可以，但必须在 p->next 被改写为 s 之前",
+      "B": "可以，且必须在 p->next 被改写为 s 之后",
+      "C": "不可以，只能通过 C 指针变量实现",
+      "D": "不可以，因为双向链表没有 C->prior 域"
+    },
+    "answer": "A",
+    "analysis": "p->next 改写后已是 s，p->next->prior=s 会变成 s->prior=s。"
+  },
+  {
+    "subject": "数据结构",
+    "itemId": "数据结构-双向链表插入结点指针顺序",
+    "id": "ds-dbl-insert-e3",
+    "topic": "真题风格·漏改前驱",
+    "type": "single",
+    "question": "在双向链表中，若 p 的原后继为 C，执行 q->next=p->next; q->prior=p; p->next=q; 后不再执行第四条语句，会导致（ ）。",
+    "options": {
+      "A": "C->prior 仍指向 p，链表中 C 的前驱关系不一致",
+      "B": "p->next 仍指向 C",
+      "C": "q->prior 仍为空",
+      "D": "链表立即断链"
+    },
+    "answer": "A",
+    "analysis": "next 链已经接通，但 C 的前驱没有改，双向关系不一致。"
+  },
+  {
+    "subject": "数据结构",
+    "itemId": "数据结构-双向链表插入结点指针顺序",
+    "id": "ds-dbl-insert-e4",
+    "topic": "真题风格·等价顺序辨析",
+    "type": "single",
+    "question": "若把操作顺序改为 q->next=p->next; q->prior=p; q->next->prior=q; p->next=q;，其最终局部关系是否正确？（ ）",
+    "options": {
+      "A": "正确，因为第三条通过已保存的原后继 C 设置了 C->prior=q，第四条再接 p->next=q",
+      "B": "错误，因为第三条把 p 的 prior 改成了 q",
+      "C": "错误，因为 q->next 会丢失",
+      "D": "错误，因为 q->prior 无法设置"
+    },
+    "answer": "A",
+    "analysis": "第三条通过 q->next 找到 C，不受最后 p->next=q 的影响。"
+  },
+  {
+    "subject": "数据结构",
+    "itemId": "数据结构-双向链表插入结点指针顺序",
+    "id": "ds-dbl-insert-e5",
+    "topic": "真题风格·双向链表不变量",
+    "type": "single",
+    "question": "双向链表插入操作必须维护的核心不变量是（ ）。",
+    "options": {
+      "A": "每个数据结点的 prior 等于其前驱结点地址，next 等于其后继结点地址",
+      "B": "所有 next 均为 NULL",
+      "C": "所有 prior 均指向头结点",
+      "D": "每个结点的 next 与 prior 必须相等"
+    },
+    "answer": "A",
+    "analysis": "沿 next 向前和沿 prior 向后都应自洽。"
+  },
+  {
+    "subject": "数据结构",
     "itemId": "数据结构-线性表存储与链表操作辨析",
     "id": "ds-list-main",
     "topic": "线性表说法辨析",
